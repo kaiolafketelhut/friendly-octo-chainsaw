@@ -1,0 +1,7 @@
+.gemini/
+.npm/
+.cache/
+.local/
+.bashrc
+.profile
+.npmrc
