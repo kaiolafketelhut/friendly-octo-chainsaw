@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Breakout Arcade</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="arcade-container">
+        <header class="arcade-header">
+            <div class="logo">
+                <i class="fa-solid fa-gamepad"></i> NEON BREAKOUT
+            </div>
+            <div class="score-board">
+                <div class="score-item">SCORE: <span id="score-val">0</span></div>
+                <div class="score-item">HIGH SCORE: <span id="highscore-val">0</span></div>
+                <div class="score-item">LIVES: <span id="lives-val">3</span></div>
+            </div>
+        </header>
+
+        <div class="canvas-wrapper">
+            <canvas id="gameCanvas" width="800" height="600"></canvas>
+            <div id="game-overlay" class="overlay">
+                <div class="overlay-content">
+                    <h1 id="overlay-title">NEON BREAKOUT</h1>
+                    <p id="overlay-subtitle">Destroy all bricks. Collect power-ups. Survive!</p>
+                    <button id="start-btn" class="arcade-btn">PRESS START</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="arcade-footer">
+            <p><i class="fa-solid fa-arrow-left"></i> <i class="fa-solid fa-arrow-right"></i> or Mouse to Move | Space / Click to Launch Ball</p>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
