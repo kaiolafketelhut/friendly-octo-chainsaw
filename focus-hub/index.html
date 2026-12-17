@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus & Productivity Hub</title>
+    <!-- Google Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-bullseye"></i>
+                <span>FocusHub</span>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-item active" data-tab="timer">
+                    <i class="fa-solid fa-clock"></i> Timer
+                </button>
+                <button class="nav-item" data-tab="tasks">
+                    <i class="fa-solid fa-list-check"></i> Tasks
+                </button>
+                <button class="nav-item" data-tab="ambient">
+                    <i class="fa-solid fa-headphones"></i> Soundscapes
+                </button>
+                <button class="nav-item" data-tab="stats">
+                    <i class="fa-solid fa-chart-pie"></i> Analytics
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="theme-toggle" class="theme-btn" title="Toggle Theme">
+                    <i class="fa-solid fa-moon"></i> <span>Dark Mode</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="header-title">
+                    <h1 id="page-title">Pomodoro Focus</h1>
+                    <p id="page-subtitle">Boost your deep work sessions</p>
+                </div>
+                <div class="header-status">
+                    <span id="active-task-badge" class="badge">No active task</span>
+                </div>
+            </header>
+
+            <!-- Tab 1: Timer -->
+            <section id="timer-tab" class="tab-pane active">
+                <div class="timer-card">
+                    <div class="mode-selector">
+                        <button class="mode-btn active" data-mode="pomodoro">Pomodoro (25m)</button>
+                        <button class="mode-btn" data-mode="shortBreak">Short Break (5m)</button>
+                        <button class="mode-btn" data-mode="longBreak">Long Break (15m)</button>
+                    </div>
+
+                    <div class="timer-display-container">
+                        <svg class="progress-ring" width="280" height="280">
+                            <circle class="progress-ring-circle-bg" cx="140" cy="140" r="125"></circle>
+                            <circle class="progress-ring-circle" cx="140" cy="140" r="125"></circle>
+                        </svg>
+                        <div class="time-text">
+                            <span id="minutes">25</span>:<span id="seconds">00</span>
+                        </div>
+                    </div>
+
+                    <div class="timer-controls">
+                        <button id="start-btn" class="btn btn-primary btn-lg">
+                            <i class="fa-solid fa-play"></i> Start
+                        </button>
+                        <button id="reset-btn" class="btn btn-outline" title="Reset Timer">
+                            <i class="fa-solid fa-rotate-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="current-task-assignment">
+                        <label for="timer-task-select"><i class="fa-solid fa-tag"></i> Working on:</label>
+                        <select id="timer-task-select">
+                            <option value="">Select a task...</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab 2: Tasks -->
+            <section id="tasks-tab" class="tab-pane">
+                <div class="tasks-container">
+                    <div class="task-input-card">
+                        <h3><i class="fa-solid fa-plus-circle"></i> Add New Task</h3>
+                        <form id="task-form">
+                            <div class="form-group">
+                                <input type="text" id="task-title-input" placeholder="What are you working on?" required autocomplete="off">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <select id="task-priority-input">
+                                        <option value="low">Low Priority</option>
+                                        <option value="medium" selected>Medium Priority</option>
+                                        <option value="high">High Priority</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <input type="number" id="task-pomodoros-input" min="1" max="10" value="1" title="Estimated Pomodoros">
+                                    <small>Est. Pomodoros</small>
+                                </div>
+                                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-arrow-right"></i> Add</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="task-list-card">
+                        <div class="task-filters">
+                            <button class="filter-btn active" data-filter="all">All Tasks</button>
+                            <button class="filter-btn" data-filter="active">Active</button>
+                            <button class="filter-btn" data-filter="completed">Completed</button>
+                        </div>
+                        <ul id="task-list" class="task-list">
+                            <!-- Populated dynamically -->
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab 3: Ambient Soundscapes -->
+            <section id="ambient-tab" class="tab-pane">
+                <div class="ambient-container">
+                    <div class="ambient-header">
+                        <h2>Ambient Soundscapes</h2>
+                        <p>Enhance focus with soothing background audio generated in real-time.</p>
+                    </div>
+                    <div class="sound-grid">
+                        <div class="sound-card" data-sound="rain">
+                            <div class="sound-icon"><i class="fa-solid fa-cloud-rain"></i></div>
+                            <h3>Gentle Rain</h3>
+                            <div class="sound-controls">
+                                <input type="range" class="volume-slider" min="0" max="100" value="0">
+                                <button class="sound-toggle-btn"><i class="fa-solid fa-volume-high"></i></button>
+                            </div>
+                        </div>
+                        <div class="sound-card" data-sound="forest">
+                            <div class="sound-icon"><i class="fa-solid fa-tree"></i></div>
+                            <h3>Forest Breeze</h3>
+                            <div class="sound-controls">
+                                <input type="range" class="volume-slider" min="0" max="100" value="0">
+                                <button class="sound-toggle-btn"><i class="fa-solid fa-volume-high"></i></button>
+                            </div>
+                        </div>
+                        <div class="sound-card" data-sound="waves">
+                            <div class="sound-icon"><i class="fa-solid fa-water"></i></div>
+                            <h3>Ocean Waves</h3>
+                            <div class="sound-controls">
+                                <input type="range" class="volume-slider" min="0" max="100" value="0">
+                                <button class="sound-toggle-btn"><i class="fa-solid fa-volume-high"></i></button>
+                            </div>
+                        </div>
+                        <div class="sound-card" data-sound="whitenoise">
+                            <div class="sound-icon"><i class="fa-solid fa-wind"></i></div>
+                            <h3>White Noise</h3>
+                            <div class="sound-controls">
+                                <input type="range" class="volume-slider" min="0" max="100" value="0">
+                                <button class="sound-toggle-btn"><i class="fa-solid fa-volume-high"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab 4: Analytics -->
+            <section id="stats-tab" class="tab-pane">
+                <div class="stats-container">
+                    <div class="stat-cards-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon focus-color"><i class="fa-solid fa-fire"></i></div>
+                            <div class="stat-info">
+                                <span id="stat-total-pomodoros" class="stat-value">0</span>
+                                <span class="stat-label">Completed Pomodoros</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon time-color"><i class="fa-solid fa-clock"></i></div>
+                            <div class="stat-info">
+                                <span id="stat-total-minutes" class="stat-value">0</span>
+                                <span class="stat-label">Focus Minutes</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon tasks-color"><i class="fa-solid fa-check-double"></i></div>
+                            <div class="stat-info">
+                                <span id="stat-completed-tasks" class="stat-value">0</span>
+                                <span class="stat-label">Tasks Completed</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stats-history-card">
+                        <h3><i class="fa-solid fa-history"></i> Recent Focus History</h3>
+                        <ul id="history-list" class="history-list">
+                            <li class="empty-history">No focus sessions recorded yet. Start the timer to track progress!</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Audio notification element -->
+    <audio id="alarm-sound" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3" preload="auto"></audio>
+
+    <!-- App Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
