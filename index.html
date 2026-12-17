@@ -40,19 +40,9 @@
     <div class="flex items-center gap-2">
       <button id="btn-toggle-screenshot" onclick="toggleScreenshotMode()" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 font-medium cursor-pointer">Hide Helper Bar</button>
       <button id="btn-export-png" onclick="exportStoreScreenshot()" class="px-3 py-1 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-semibold shadow-sm flex items-center gap-1.5 cursor-pointer">Download 1366×768 PNG</button>
-      <div class="flex items-center gap-3">
-        <a href="https://d-nb.info/1253481547" target="_blank" class="flex items-center gap-2 bg-slate-800/80 border border-slate-700 px-2.5 py-1 rounded-lg hover:bg-slate-700 transition-colors text-xs text-sky-300 font-semibold" title="View in German National Library (DNB)">
-          <img src="cover.png" alt="Book Cover" class="w-6 h-8 object-cover rounded" onerror="this.src='kdp.png'">
-          <span>DNB Catalog</span>
-        </a>
-        <a href="https://bunq.me/9783000684630" target="_blank" class="flex items-center gap-2 bg-emerald-950/60 border border-emerald-600/50 px-2.5 py-1 rounded-lg hover:bg-emerald-900/60 transition-colors text-xs text-emerald-300 font-semibold">
-          <i class="fa-solid fa-credit-card"></i>
-          <span>Buy / Pay (bunq)</span>
-        </a>
-        <a href="https://get.microsoft.com/installer/download/9nljglf9zj7k?referrer=appbadge" target="_self">
-          <img src="https://get.microsoft.com/images/en-us%20dark.svg" width="180"/>
-        </a>
-      </div>
+      <a href="https://get.microsoft.com/installer/download/9nljglf9zj7kreferrer=appbadge" target="_blank" class="inline-block">
+        <img src="https://get.microsoft.com/images/en-us%20dark.svg" width="140" alt="Get in Microsoft Store"/>
+      </a>
     </div>
   </div>
   <div id="app-window" class="flex-1 flex flex-col max-w-[1600px] w-full mx-auto bg-surface-900 border-x border-surface-800 shadow-2xl overflow-hidden">
@@ -62,17 +52,6 @@
           <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-500 via-indigo-500 to-emerald-500 p-[1.5px] shadow-md"><div class="w-full h-full bg-surface-950 rounded-[6.5px] flex items-center justify-center font-mono font-bold text-sm text-white">QxD</div></div>
           <div><div class="flex items-center gap-2"><h1 class="font-bold text-base text-white leading-none">QxD</h1><span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-surface-800 text-sky-400 border border-surface-700">Trit State Engine v1.0</span></div><p class="text-[11px] text-slate-400 mt-0.5">Balanced Ternary Logic &amp; Interactive Register Console</p></div>
         </div>
-        <div class="flex items-center gap-2.5 bg-surface-850 px-3 py-2 rounded-lg border border-surface-700">
-          <img src="cover.png" alt="Book Cover" class="w-14 h-20 object-cover rounded shadow" onerror="this.src='kdp.png'">
-          <div class="flex flex-col"><span class="text-xs font-semibold text-white">Featured Book</span><span class="text-[10px] text-slate-400">Publication</span></div>
-        </div>
-        <div class="hidden lg:block w-48 border border-blue-500/50 rounded-lg p-1 bg-surface-850">
-          <script async src="https://cse.google.com/cse.js?cx=partner-pub-0000000000000000:0000000000"></script>
-          <div class="gcse-searchbox-only" data-resultsUrl="index.html"></div>
-        </div>
-        <a href="https://bunq.me/9783000684630" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition-colors cursor-pointer">
-          <i class="fa-solid fa-credit-card"></i> Buy / Pay
-        </a>
         <div class="hidden md:block h-6 w-[1px] bg-surface-800 mx-1"></div>
         <div class="flex items-center gap-2"><label class="text-xs text-slate-400 hidden sm:inline">Program:</label><select id="preset-select" onchange="loadPreset(this.value)" class="bg-surface-850 border border-surface-700 text-slate-200 text-xs rounded-lg px-2.5 py-1.5 font-mono cursor-pointer"><option value="adder">balanced_ternary_adder.qxd</option><option value="consensus">kleene_consensus_gate.qxd</option><option value="shift">trit_register_shift.qxd</option><option value="custom">custom_user_script.qxd</option></select></div>
       </div>
@@ -84,10 +63,6 @@
       </div>
     </header>
     <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-surface-800 overflow-hidden">
-      <div class="col-span-12 border border-red-500/50 p-4 bg-surface-900/90 overflow-y-auto">
-        <div class="text-xs uppercase font-semibold text-slate-400 mb-2">Search Results Area</div>
-        <div class="gcse-searchresults-only"></div>
-      </div>
       <section class="lg:col-span-5 flex flex-col bg-surface-900 min-h-[460px]">
         <div class="bg-surface-950/60 border-b border-surface-800 px-4 py-2 flex items-center justify-between"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-sky-400"></span><span class="text-xs font-semibold uppercase tracking-wider text-slate-300">User QxD Script Editor</span></div><span id="line-status" class="text-[11px] font-mono text-slate-400">Ready • Line 1</span></div>
         <div class="relative flex-1 flex bg-surface-900 font-mono text-[13px] leading-6 overflow-hidden"><div id="line-numbers" class="select-none py-3 px-3 text-right text-slate-600 bg-surface-950/40 border-r border-surface-800/80 font-mono text-xs leading-6 min-w-[44px]">1</div><textarea id="code-editor" spellcheck="false" oninput="handleEditorInput()" onscroll="syncScroll()" class="code-textarea flex-1 w-full h-full bg-transparent text-slate-100 p-3 resize-none focus:outline-none leading-6 font-mono overflow-auto" placeholder="// Write your QxD ternary instructions here..."></textarea></div>
