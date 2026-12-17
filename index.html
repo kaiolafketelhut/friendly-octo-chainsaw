@@ -66,10 +66,10 @@
           <img src="cover.png" alt="Book Cover" class="w-14 h-20 object-cover rounded shadow" onerror="this.src='kdp.png'">
           <div class="flex flex-col"><span class="text-xs font-semibold text-white">Featured Book</span><span class="text-[10px] text-slate-400">Publication</span></div>
         </div>
-        <form action="https://www.google.com/search" method="get" target="_blank" class="hidden lg:flex items-center gap-1.5 bg-surface-850 px-3 py-1.5 rounded-lg border border-surface-700">
-          <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs"></i>
-          <input type="text" name="q" placeholder="Google Search..." class="bg-transparent text-xs text-white placeholder-slate-400 focus:outline-none w-32">
-        </form>
+        <div class="hidden lg:block w-48">
+          <script async src="https://cse.google.com/cse.js?cx=partner-pub-0000000000000000:0000000000"></script>
+          <div class="gcse-search"></div>
+        </div>
         <a href="https://bunq.me/9783000684630" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition-colors cursor-pointer">
           <i class="fa-solid fa-credit-card"></i> Buy / Pay
         </a>
