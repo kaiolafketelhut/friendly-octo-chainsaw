@@ -66,9 +66,9 @@
           <img src="cover.png" alt="Book Cover" class="w-14 h-20 object-cover rounded shadow" onerror="this.src='kdp.png'">
           <div class="flex flex-col"><span class="text-xs font-semibold text-white">Featured Book</span><span class="text-[10px] text-slate-400">Publication</span></div>
         </div>
-        <div class="hidden lg:block w-48">
+        <div class="hidden lg:block w-48 border border-blue-500/50 rounded-lg p-1 bg-surface-850">
           <script async src="https://cse.google.com/cse.js?cx=partner-pub-0000000000000000:0000000000"></script>
-          <div class="gcse-search"></div>
+          <div class="gcse-searchbox"></div>
         </div>
         <a href="https://bunq.me/9783000684630" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition-colors cursor-pointer">
           <i class="fa-solid fa-credit-card"></i> Buy / Pay
@@ -84,6 +84,10 @@
       </div>
     </header>
     <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-surface-800 overflow-hidden">
+      <div class="col-span-12 border border-red-500/50 p-4 bg-surface-900/90 overflow-y-auto">
+        <div class="text-xs uppercase font-semibold text-slate-400 mb-2">Search Results Area</div>
+        <div class="gcse-searchresults"></div>
+      </div>
       <section class="lg:col-span-5 flex flex-col bg-surface-900 min-h-[460px]">
         <div class="bg-surface-950/60 border-b border-surface-800 px-4 py-2 flex items-center justify-between"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-sky-400"></span><span class="text-xs font-semibold uppercase tracking-wider text-slate-300">User QxD Script Editor</span></div><span id="line-status" class="text-[11px] font-mono text-slate-400">Ready • Line 1</span></div>
         <div class="relative flex-1 flex bg-surface-900 font-mono text-[13px] leading-6 overflow-hidden"><div id="line-numbers" class="select-none py-3 px-3 text-right text-slate-600 bg-surface-950/40 border-r border-surface-800/80 font-mono text-xs leading-6 min-w-[44px]">1</div><textarea id="code-editor" spellcheck="false" oninput="handleEditorInput()" onscroll="syncScroll()" class="code-textarea flex-1 w-full h-full bg-transparent text-slate-100 p-3 resize-none focus:outline-none leading-6 font-mono overflow-auto" placeholder="// Write your QxD ternary instructions here..."></textarea></div>
