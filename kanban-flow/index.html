@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanban Flow - Visual Task Board</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-left">
+                <a href="../index.html" class="back-link" title="Back to Portfolio"><i class="fa-solid fa-arrow-left"></i></a>
+                <h1><i class="fa-solid fa-columns"></i> Kanban Flow</h1>
+            </div>
+            <div class="header-actions">
+                <button id="open-modal-btn" class="btn primary-btn">
+                    <i class="fa-solid fa-plus"></i> New Task
+                </button>
+            </div>
+        </header>
+
+        <main class="board">
+            <!-- Todo Column -->
+            <section class="column" data-status="todo">
+                <div class="column-header">
+                    <h2><span class="dot todo-dot"></span> To Do</h2>
+                    <span class="task-count" id="todo-count">0</span>
+                </div>
+                <div class="task-list" id="todo-list"></div>
+                <button class="add-card-inline" data-status="todo">
+                    <i class="fa-solid fa-plus"></i> Add a card
+                </button>
+            </section>
+
+            <!-- In Progress Column -->
+            <section class="column" data-status="inprogress">
+                <div class="column-header">
+                    <h2><span class="dot progress-dot"></span> In Progress</h2>
+                    <span class="task-count" id="inprogress-count">0</span>
+                </div>
+                <div class="task-list" id="inprogress-list"></div>
+                <button class="add-card-inline" data-status="inprogress">
+                    <i class="fa-solid fa-plus"></i> Add a card
+                </button>
+            </section>
+
+            <!-- Done Column -->
+            <section class="column" data-status="done">
+                <div class="column-header">
+                    <h2><span class="dot done-dot"></span> Done</h2>
+                    <span class="task-count" id="done-count">0</span>
+                </div>
+                <div class="task-list" id="done-list"></div>
+                <button class="add-card-inline" data-status="done">
+                    <i class="fa-solid fa-plus"></i> Add a card
+                </button>
+            </section>
+        </main>
+    </div>
+
+    <!-- Task Modal -->
+    <div id="task-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title-text">Create New Task</h3>
+                <button id="close-modal-btn" class="close-btn">&times;</button>
+            </div>
+            <form id="task-form">
+                <input type="hidden" id="task-id">
+                <div class="form-group">
+                    <label for="task-title">Task Title</label>
+                    <input type="text" id="task-title" required placeholder="e.g. Design landing page">
+                </div>
+                <div class="form-group">
+                    <label for="task-desc">Description</label>
+                    <textarea id="task-desc" rows="3" placeholder="Add details about this task..."></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="task-priority">Priority</label>
+                        <select id="task-priority">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="task-column">Column</label>
+                        <select id="task-column">
+                            <option value="todo">To Do</option>
+                            <option value="inprogress">In Progress</option>
+                            <option value="done">Done</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" id="cancel-modal-btn" class="btn secondary-btn">Cancel</button>
+                    <button type="submit" class="btn primary-btn">Save Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
